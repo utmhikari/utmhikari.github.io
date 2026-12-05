@@ -6,7 +6,7 @@
   <link href="/atom.xml" rel="self"/>
   
   <link href="https://utmhikari.top/"/>
-  <updated>2026-11-01T01:50:08.158Z</updated>
+  <updated>2026-12-05T08:15:46.945Z</updated>
   <id>https://utmhikari.top/</id>
   
   <author>
@@ -15,6 +15,69 @@
   </author>
   
   <generator uri="http://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>【AI原生】通过AI提效稳定性业务的思路</title>
+    <link href="https://utmhikari.top/2026/12/05/ainative/ai_stability_efficiency/"/>
+    <id>https://utmhikari.top/2026/12/05/ainative/ai_stability_efficiency/</id>
+    <published>2026-12-05T08:12:57.000Z</published>
+    <updated>2026-12-05T08:15:46.945Z</updated>
+    
+    <content type="html"><![CDATA[<p>26年随着模型能力进一步增强，大模型技术的应用越来越广，大家都在探索通过AI去提效业务的方法。但是提效这个词说来简单，如果被很多不尊重技术的人稍加利用的话，就很容易搞成大跃进。今年笔者启动<a href="https://utmhikari.top/categories/AI%E5%8E%9F%E7%94%9F/">AI Native系列</a>也是有这么个原因，用AI的人实在太多，但是会用的人还是那么少。所以笔者希望通过一些从本质思考出发的文章，能够从一个真实做技术的角度，放大大家对于AI的思考，怎么平衡AI和工作，怎么让AI发挥到实处。</p><p>作为稳定性技术的实践者，也考虑到要写本年度最后一篇AI Native相关的文章，今天笔者就来着重分享一下，通过AI提效稳定性业务的思路。在今年的其它文章里，主要是面向AI Coding以及工程去分享了一些内容，但毕竟这些和真实工作是有一些区别的，真实的工作并不一定只有AI工程，而是怎么通过AI工程把各种工作的环节串起来。今天这个文章，就来focus这个事情。</p><p>这里有两个关键点，一个是明确交付模式，另一个是重视人的协作。</p><a id="more"></a><p>明确交付模式，我们终究的目的是为了提效的话，那么有两点需要注意，一个是既往已经做过的工作可以通过更效率的方式去执行，另外一块是既往没有做过的工作可以以更效率的方式去推进。比方说，我负责某个业务整体的稳定性，业务下面有100个k8s集群，每个集群平均pod数量在1000以上，我希望每天都去探测一些问题pod，做常态化的治理。那么按照以前的法子，要么是实现一个外置带kubectl的程序去扫描，要么是内置job或者addon去上报数据。这部分做研发跟交付的话，都需要一定的时间。如果再考虑怎么治理这些问题，那这个治理周期就会更长。</p><p>但是在AI时代，这些事情的交付都会更快，首先就是扫描程序的实现，我能够通过直接写SKILL封装kubectl，然后定制运作，就可以很快达到目的；其次是扫描之后的根因分析，这些在以前比较难批量执行的东西，通过写SKILL，也可以去批量执行产出报告；再者就是数据呈现，也是通过AI结合其它工具，就可以每时每刻去生产数据和报表。也就是说，整条风险治理链路上的工作，通过AI都能很快交付，并不局限于编码的部分，其它的部分也是AI都可以做到的。</p><p>简单来讲，明确交付模式，能够把目标的实现路径拆解清楚，其它的事情自然AI就可以做。不论是需要怎么做成，还是需要怎么修饰成果，都不用过分担忧。</p><p>然后是重视人的协作。这一块比交付模式更容易被忽略，因为交付讲的是AI能做什么，协作讲的是AI做不了什么。就拿上面那个例子来说，100个集群的问题pod扫出来了，根因分析的报告也批量产出了，报表每时每刻都在更新，接下来呢？这些问题pod还是得有人负责修、有人验收。AI把交付这一段做快了很多，如果后面的跟进还是原来的速度，那省下来的时间就变成了堆在那里的积压。</p><p>在AI时代，提效的卡点在人，提效最大的风险，是很多事情做了但是没有人接，所以明确一套协作机制是更加重要的一个点。还是拿上面业务规模的例子，假设我100个集群里面，有20个集群规模很大，并且采用virtual-kubelet去封装pod的交付和生命周期管理，那么如果出了线上问题，值班的人需要响应，响应完了得看AI排查的结论，然后决定下一步要怎么做。但如果是通过virtual-kubelet封装底层算力的话，底层算力涉及到的架构链路很复杂，线上问题可能无法自愈，只能人工去止血。所以这个时候，人的协作机制怎么有效执行，就显得更加重要。</p><p>所以要解决提效的问题，除了分析AI能做的，还要分析AI不能做的。AI不能做的，纯靠人的部分，就要分析通过什么协作机制，能够更加迅速解决问题，把AI不能做的事情给补缺起来。这样才能够充分贯彻AI提效这个事情。</p>]]></content>
+    
+    <summary type="html">
+    
+      &lt;p&gt;26年随着模型能力进一步增强，大模型技术的应用越来越广，大家都在探索通过AI去提效业务的方法。但是提效这个词说来简单，如果被很多不尊重技术的人稍加利用的话，就很容易搞成大跃进。今年笔者启动&lt;a href=&quot;https://utmhikari.top/categories/AI%E5%8E%9F%E7%94%9F/&quot;&gt;AI Native系列&lt;/a&gt;也是有这么个原因，用AI的人实在太多，但是会用的人还是那么少。所以笔者希望通过一些从本质思考出发的文章，能够从一个真实做技术的角度，放大大家对于AI的思考，怎么平衡AI和工作，怎么让AI发挥到实处。&lt;/p&gt;
+&lt;p&gt;作为稳定性技术的实践者，也考虑到要写本年度最后一篇AI Native相关的文章，今天笔者就来着重分享一下，通过AI提效稳定性业务的思路。在今年的其它文章里，主要是面向AI Coding以及工程去分享了一些内容，但毕竟这些和真实工作是有一些区别的，真实的工作并不一定只有AI工程，而是怎么通过AI工程把各种工作的环节串起来。今天这个文章，就来focus这个事情。&lt;/p&gt;
+&lt;p&gt;这里有两个关键点，一个是明确交付模式，另一个是重视人的协作。&lt;/p&gt;
+    
+    </summary>
+    
+      <category term="AI原生" scheme="https://utmhikari.top/categories/AI%E5%8E%9F%E7%94%9F/"/>
+    
+    
+      <category term="AI" scheme="https://utmhikari.top/tags/AI/"/>
+    
+      <category term="Agent" scheme="https://utmhikari.top/tags/Agent/"/>
+    
+      <category term="稳定性" scheme="https://utmhikari.top/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/"/>
+    
+      <category term="SRE" scheme="https://utmhikari.top/tags/SRE/"/>
+    
+      <category term="Kubernetes" scheme="https://utmhikari.top/tags/Kubernetes/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>【DIY小记】用AI修复上古卷轴5的各种Bug</title>
+    <link href="https://utmhikari.top/2026/12/05/diymemo/skyrim_ai_fix/"/>
+    <id>https://utmhikari.top/2026/12/05/diymemo/skyrim_ai_fix/</id>
+    <published>2026-12-05T07:20:01.000Z</published>
+    <updated>2026-12-05T08:12:40.228Z</updated>
+    
+    <content type="html"><![CDATA[<p>近期因为老滚5出了很多Verified Creations的Bundle，趁着打折就买了一些，然后就开始新的旅程。说起来老滚5这个游戏笔者很久之前已经完成了<a href="https://www.bilibili.com/opus/883917910348660770" target="_blank" rel="noopener">全成就</a>了，原版基本已经毕业，所以拿Verified Creations也是尝尝鲜。当然现在有了AI之后，以前的很多完全解不了的游戏Bug，借助AI的力量，最近都根解了。</p><p>今天这篇文章就简单分享一些近期通过AI给解决掉的Bug。为啥靠AI解决，也是因为网上没有现成的解法，只能借助AI的力量了。</p><a id="more"></a><p>第一个Bug是笔者先前就有的问题，是Whiterun的Adrianne Avenicci（进门的女铁匠）被绑架了，完事被我救回来之后，整个人的动画就有问题，开始脖子转180度走太空步了。这个问题咨询了AI，解法有挺多种，比如查绑架任务是否还存留Prisoner的绑定，resetAI，disable再enable之类的。最后笔者是通过AI给到的resurrect的方案来解决了这个问题。</p><p>第二个Bug是Arquebus火绳枪Mod的问题，体现在刷完矮人副本拿了一些火绳枪资料以后，帝国的Legate Rikke给到我一封信（此时还没到Jagged Crown任务），说明要交火绳枪资料，也就是Arming the Empire这个问题。这个时候直接将资料交出，点击对话会没反应，推进不了任务。后来咨询AI，AI通过解包的方式给了一个解法，是直接推进任务进度到完成，然后补充一个AddItem把没有配置的Dov火绳枪给补回来。</p><p>在此期间，笔者也介入了排查，怀疑原因是一个Quest Item图纸没有办法上交上去，阻塞了任务进程，升级了Mod版本之后这个阻塞的问题解决了，发Dov的问题没有解决，疑似作者配表配错了，还得自己手动加。</p><p>第三个Bug是Creations加载的问题，是我Update两个Mod之后，回到主界面重新加载，进存档之后这两个Mod消失不见了。经过一番排查，最终发现原因还是下载下到一半，这些Mod没有完整的下下来，导致加载不上。最终借助清空相关Mod目录重新下载，才解决了问题。</p>]]></content>
+    
+    <summary type="html">
+    
+      &lt;p&gt;近期因为老滚5出了很多Verified Creations的Bundle，趁着打折就买了一些，然后就开始新的旅程。说起来老滚5这个游戏笔者很久之前已经完成了&lt;a href=&quot;https://www.bilibili.com/opus/883917910348660770&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;全成就&lt;/a&gt;了，原版基本已经毕业，所以拿Verified Creations也是尝尝鲜。当然现在有了AI之后，以前的很多完全解不了的游戏Bug，借助AI的力量，最近都根解了。&lt;/p&gt;
+&lt;p&gt;今天这篇文章就简单分享一些近期通过AI给解决掉的Bug。为啥靠AI解决，也是因为网上没有现成的解法，只能借助AI的力量了。&lt;/p&gt;
+    
+    </summary>
+    
+      <category term="DIY小记" scheme="https://utmhikari.top/categories/DIY%E5%B0%8F%E8%AE%B0/"/>
+    
+    
+      <category term="AI" scheme="https://utmhikari.top/tags/AI/"/>
+    
+      <category term="LLM" scheme="https://utmhikari.top/tags/LLM/"/>
+    
+      <category term="问题排查" scheme="https://utmhikari.top/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/"/>
+    
+      <category term="游戏" scheme="https://utmhikari.top/tags/%E6%B8%B8%E6%88%8F/"/>
+    
+      <category term="Skyrim" scheme="https://utmhikari.top/tags/Skyrim/"/>
+    
+  </entry>
   
   <entry>
     <title>【AI原生】构建自己专属的AI Native Harness</title>
@@ -37,11 +100,11 @@
     
       <category term="AI" scheme="https://utmhikari.top/tags/AI/"/>
     
+      <category term="Harness Engineering" scheme="https://utmhikari.top/tags/Harness-Engineering/"/>
+    
       <category term="Skill" scheme="https://utmhikari.top/tags/Skill/"/>
     
       <category term="知识库" scheme="https://utmhikari.top/tags/%E7%9F%A5%E8%AF%86%E5%BA%93/"/>
-    
-      <category term="Harness Engineering" scheme="https://utmhikari.top/tags/Harness-Engineering/"/>
     
       <category term="工具开发" scheme="https://utmhikari.top/tags/%E5%B7%A5%E5%85%B7%E5%BC%80%E5%8F%91/"/>
     
@@ -103,15 +166,15 @@
       <category term="AI原生" scheme="https://utmhikari.top/categories/AI%E5%8E%9F%E7%94%9F/"/>
     
     
-      <category term="AI" scheme="https://utmhikari.top/tags/AI/"/>
-    
       <category term="Vibe Coding" scheme="https://utmhikari.top/tags/Vibe-Coding/"/>
-    
-      <category term="前端开发" scheme="https://utmhikari.top/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/"/>
     
       <category term="个人博客" scheme="https://utmhikari.top/tags/%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2/"/>
     
       <category term="NexT" scheme="https://utmhikari.top/tags/NexT/"/>
+    
+      <category term="前端开发" scheme="https://utmhikari.top/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/"/>
+    
+      <category term="AI" scheme="https://utmhikari.top/tags/AI/"/>
     
   </entry>
   
@@ -136,13 +199,13 @@
     
       <category term="BIOS" scheme="https://utmhikari.top/tags/BIOS/"/>
     
-      <category term="性能测试" scheme="https://utmhikari.top/tags/%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95/"/>
-    
       <category term="超频" scheme="https://utmhikari.top/tags/%E8%B6%85%E9%A2%91/"/>
     
       <category term="硬件" scheme="https://utmhikari.top/tags/%E7%A1%AC%E4%BB%B6/"/>
     
       <category term="CPU" scheme="https://utmhikari.top/tags/CPU/"/>
+    
+      <category term="性能测试" scheme="https://utmhikari.top/tags/%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95/"/>
     
   </entry>
   
@@ -165,15 +228,15 @@
       <category term="AI原生" scheme="https://utmhikari.top/categories/AI%E5%8E%9F%E7%94%9F/"/>
     
     
-      <category term="Agent" scheme="https://utmhikari.top/tags/Agent/"/>
-    
       <category term="AI" scheme="https://utmhikari.top/tags/AI/"/>
+    
+      <category term="Harness Engineering" scheme="https://utmhikari.top/tags/Harness-Engineering/"/>
     
       <category term="Skill" scheme="https://utmhikari.top/tags/Skill/"/>
     
       <category term="知识库" scheme="https://utmhikari.top/tags/%E7%9F%A5%E8%AF%86%E5%BA%93/"/>
     
-      <category term="Harness Engineering" scheme="https://utmhikari.top/tags/Harness-Engineering/"/>
+      <category term="Agent" scheme="https://utmhikari.top/tags/Agent/"/>
     
   </entry>
   
@@ -227,13 +290,13 @@
       <category term="AI原生" scheme="https://utmhikari.top/categories/AI%E5%8E%9F%E7%94%9F/"/>
     
     
-      <category term="稳定性" scheme="https://utmhikari.top/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/"/>
-    
-      <category term="Agent" scheme="https://utmhikari.top/tags/Agent/"/>
-    
       <category term="AI" scheme="https://utmhikari.top/tags/AI/"/>
     
       <category term="Skill" scheme="https://utmhikari.top/tags/Skill/"/>
+    
+      <category term="Agent" scheme="https://utmhikari.top/tags/Agent/"/>
+    
+      <category term="稳定性" scheme="https://utmhikari.top/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/"/>
     
       <category term="SRE" scheme="https://utmhikari.top/tags/SRE/"/>
     
@@ -289,11 +352,11 @@
       <category term="AI原生" scheme="https://utmhikari.top/categories/AI%E5%8E%9F%E7%94%9F/"/>
     
     
+      <category term="Vibe Coding" scheme="https://utmhikari.top/tags/Vibe-Coding/"/>
+    
       <category term="AI" scheme="https://utmhikari.top/tags/AI/"/>
     
       <category term="Harness Engineering" scheme="https://utmhikari.top/tags/Harness-Engineering/"/>
-    
-      <category term="Vibe Coding" scheme="https://utmhikari.top/tags/Vibe-Coding/"/>
     
       <category term="后端开发" scheme="https://utmhikari.top/tags/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/"/>
     
@@ -320,15 +383,15 @@
       <category term="架构艺术" scheme="https://utmhikari.top/categories/%E6%9E%B6%E6%9E%84%E8%89%BA%E6%9C%AF/"/>
     
     
-      <category term="稳定性" scheme="https://utmhikari.top/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/"/>
-    
       <category term="Agent" scheme="https://utmhikari.top/tags/Agent/"/>
+    
+      <category term="稳定性" scheme="https://utmhikari.top/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/"/>
     
       <category term="SRE" scheme="https://utmhikari.top/tags/SRE/"/>
     
-      <category term="架构" scheme="https://utmhikari.top/tags/%E6%9E%B6%E6%9E%84/"/>
-    
       <category term="Kubernetes" scheme="https://utmhikari.top/tags/Kubernetes/"/>
+    
+      <category term="架构" scheme="https://utmhikari.top/tags/%E6%9E%B6%E6%9E%84/"/>
     
   </entry>
   
@@ -351,11 +414,11 @@
       <category term="DIY小记" scheme="https://utmhikari.top/categories/DIY%E5%B0%8F%E8%AE%B0/"/>
     
     
-      <category term="产品" scheme="https://utmhikari.top/tags/%E4%BA%A7%E5%93%81/"/>
-    
       <category term="个人博客" scheme="https://utmhikari.top/tags/%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2/"/>
     
       <category term="测试开发" scheme="https://utmhikari.top/tags/%E6%B5%8B%E8%AF%95%E5%BC%80%E5%8F%91/"/>
+    
+      <category term="产品" scheme="https://utmhikari.top/tags/%E4%BA%A7%E5%93%81/"/>
     
       <category term="业务" scheme="https://utmhikari.top/tags/%E4%B8%9A%E5%8A%A1/"/>
     
@@ -383,11 +446,11 @@
       <category term="AI原生" scheme="https://utmhikari.top/categories/AI%E5%8E%9F%E7%94%9F/"/>
     
     
-      <category term="AI" scheme="https://utmhikari.top/tags/AI/"/>
-    
       <category term="Vibe Coding" scheme="https://utmhikari.top/tags/Vibe-Coding/"/>
     
       <category term="前端开发" scheme="https://utmhikari.top/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/"/>
+    
+      <category term="AI" scheme="https://utmhikari.top/tags/AI/"/>
     
       <category term="Qoder" scheme="https://utmhikari.top/tags/Qoder/"/>
     
@@ -418,11 +481,11 @@
     
       <category term="SRE" scheme="https://utmhikari.top/tags/SRE/"/>
     
+      <category term="Kubernetes" scheme="https://utmhikari.top/tags/Kubernetes/"/>
+    
       <category term="变更风险" scheme="https://utmhikari.top/tags/%E5%8F%98%E6%9B%B4%E9%A3%8E%E9%99%A9/"/>
     
       <category term="业务" scheme="https://utmhikari.top/tags/%E4%B8%9A%E5%8A%A1/"/>
-    
-      <category term="Kubernetes" scheme="https://utmhikari.top/tags/Kubernetes/"/>
     
   </entry>
   
@@ -447,9 +510,9 @@
     
       <category term="AI" scheme="https://utmhikari.top/tags/AI/"/>
     
-      <category term="SRE" scheme="https://utmhikari.top/tags/SRE/"/>
-    
       <category term="后端开发" scheme="https://utmhikari.top/tags/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/"/>
+    
+      <category term="SRE" scheme="https://utmhikari.top/tags/SRE/"/>
     
       <category term="测试开发" scheme="https://utmhikari.top/tags/%E6%B5%8B%E8%AF%95%E5%BC%80%E5%8F%91/"/>
     
@@ -479,9 +542,9 @@
     
       <category term="Vibe Coding" scheme="https://utmhikari.top/tags/Vibe-Coding/"/>
     
-      <category term="Golang" scheme="https://utmhikari.top/tags/Golang/"/>
-    
       <category term="Kubernetes" scheme="https://utmhikari.top/tags/Kubernetes/"/>
+    
+      <category term="Golang" scheme="https://utmhikari.top/tags/Golang/"/>
     
       <category term="operator-gallery" scheme="https://utmhikari.top/tags/operator-gallery/"/>
     
@@ -508,9 +571,9 @@
       <category term="DIY小记" scheme="https://utmhikari.top/categories/DIY%E5%B0%8F%E8%AE%B0/"/>
     
     
-      <category term="Qoder" scheme="https://utmhikari.top/tags/Qoder/"/>
-    
       <category term="编程" scheme="https://utmhikari.top/tags/%E7%BC%96%E7%A8%8B/"/>
+    
+      <category term="Qoder" scheme="https://utmhikari.top/tags/Qoder/"/>
     
       <category term="LLM" scheme="https://utmhikari.top/tags/LLM/"/>
     
@@ -578,76 +641,15 @@
       <category term="测试人生" scheme="https://utmhikari.top/categories/%E6%B5%8B%E8%AF%95%E4%BA%BA%E7%94%9F/"/>
     
     
-      <category term="稳定性" scheme="https://utmhikari.top/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/"/>
-    
       <category term="后端开发" scheme="https://utmhikari.top/tags/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/"/>
+    
+      <category term="稳定性" scheme="https://utmhikari.top/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/"/>
     
       <category term="变更风险" scheme="https://utmhikari.top/tags/%E5%8F%98%E6%9B%B4%E9%A3%8E%E9%99%A9/"/>
     
       <category term="LLM" scheme="https://utmhikari.top/tags/LLM/"/>
     
       <category term="DevOps" scheme="https://utmhikari.top/tags/DevOps/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>【测试人生】变更规则校验Agent研发的一些思路</title>
-    <link href="https://utmhikari.top/2026/03/14/testlife/rule_agent/"/>
-    <id>https://utmhikari.top/2026/03/14/testlife/rule_agent/</id>
-    <published>2026-03-14T10:09:01.000Z</published>
-    <updated>2026-03-14T11:54:28.184Z</updated>
-    
-    <content type="html"><![CDATA[<p>在变更风险防控领域，规则校验和变更中观测一样，是必不可少的能力之一。面向配置类变更和SQL数据类变更，通过严格的静态规则校验可以拦截很多事故风险，保障配置或SQL发布后的安全。从变更风险防控平台的角度来说，一个规则校验系统（规则引擎），可以简单设计成多组变更场景到校验规则的映射，业务SRE角色可以编写较大业务域的通用规则，而业务研发可以编写特定业务域的专项规则，当一个变更发起时，多条规则就统一在这个系统里做执行，这样就能够实现通用的变更规则校验需求。</p><p>但是现在是2026年，是一个全民养虾的时代，以前花大力气编写的规则跟系统，不用Agent打平一遍，那怎么着都得out了。所以本文也基于这么个场景，在已有变更规则校验的标准业务流程基础上，怎么研发一个规则校验Agent，去讨论一些思路。</p><a id="more"></a><p>首先需要明确，如果做一个规则校验Agent，它相对于以往自己编写的规则，能有什么增量收益。笔者以为主要是两块，一块是研发提效，另一块是去挖掘更深层次的风险。研发提效会比较明显，传统的规则校验引擎要写代码或者匹配规则，扩展成本高，但LLM可以用简单的语义推理磨平这些研发成本。深层次风险挖掘这块，在把以前获取上下文的接口全部封装成MCP或Skill的基础上，Agent就可以自主获取不同来源的变更上下文，不断迭代做深层挖掘，这个是Agent固有的优势，传统的规则校验难以替代。</p><p>从上我们能够明显看到LLMAgent对规则校验研发带来的变革，但反过来折损点一是在于LLM输出的不确定性，二是推理时间导致的发布效率降低。对于简单的规则校验Agent，考虑「需求推理+变更上下文收集+风险点分析+结构化输出」几个步骤，一次规则校验的时间可能会达到1到2分钟。如果再做复杂一些，做深层次的风险挖掘，那么由校验开始到分析报告生成都可能有5分钟以上，这样即便分析出来的结论可能很棒，但时间损耗对于研发发布来讲可能就无法接受了。所以，Agent需要以一套「低侵入&amp;高兼容」的模式切入到已有的规则校验流程当中，才能够给业务带来比较好的体验。</p><p>具体怎么做，从用户体验角度讲，Agent可以设计成Quick和Deep两种模式。Quick模式负责做基础且通用的规则校验，且支持开放给业务RD自行编写静态校验规则，以Instruction文本或其它方式接入到Agent当中，实际执行时会直接作用于规则校验流程，在变更前做拦截。对于Deep模式，可以自主闭源做复杂编排+异步执行，执行完毕后发通知，或者在小流量发布阶段做拦截，也都是可取的呈现方式。</p><p>Agent编排方面，需要并行部署多个垂直领域Agent，比如SQL校验Agent、配置变更Agent以及底层的代码分析Agent。关于上层是否要设置一个Dispatcher角色Agent，主要取决于是否有Chat的需要，如果没有的话则不是必须，通过既往工程代码控制Agent执行就可以。对于深度挖掘风险类的Agent编排，目前笔者还没有深入研究，有兴趣的读者可以深度实操下。</p><p>最后一个关键问题是，怎么优化Agent的效果。首先需要定指标，基础的主要是执行成功率（稳定性）、执行时长、风险拦截率和拦截准确率几块。从这些指标出发，我们可能考虑如下的优化策略：</p><ul><li>执行层面，可以整合业务实际发布校验的结果还有业务手工打标准确度的数据，将其提炼成评测集，如果有配套评测平台的话，就能够在迭代Agent期间，随时对Agent效果做评测，当然如果技术上能够实现在线RL的机制那当然更好。</li><li>模型层面，如果执行延时的瓶颈在推理，可以调整模型选型或者精调来纠正模型的推理思路，不至于经常想歪，或者通过Prompt调优技巧，比如加Few-Shot或者Schema定义确保结构化输出稳定性。有一个点不确定是否有既往研究，就是应用到RAG的知识，如果给到模型精调一遍，是否能提升实际作业效果，有经验的读者也可以指正一下。</li><li>编排层面，由于规则校验对发布效率有要求，建议不要做过于复杂的编排。在这个基础上，如果迭代了一段时间的话，需要有意识去梳理变更上下文数据需要获取多少，有什么依赖关系，尽量精简上下文数据的获取时间和数据量。</li><li>平台层面，有些业务可能对于拦截准确率有比较高的要求，所以对于用户的Instruction或其他接入方式，可以提供标准模板，让业务编写定制化的风险降噪策略，显式干预Agent的执行效果。</li></ul>]]></content>
-    
-    <summary type="html">
-    
-      &lt;p&gt;在变更风险防控领域，规则校验和变更中观测一样，是必不可少的能力之一。面向配置类变更和SQL数据类变更，通过严格的静态规则校验可以拦截很多事故风险，保障配置或SQL发布后的安全。从变更风险防控平台的角度来说，一个规则校验系统（规则引擎），可以简单设计成多组变更场景到校验规则的映射，业务SRE角色可以编写较大业务域的通用规则，而业务研发可以编写特定业务域的专项规则，当一个变更发起时，多条规则就统一在这个系统里做执行，这样就能够实现通用的变更规则校验需求。&lt;/p&gt;
-&lt;p&gt;但是现在是2026年，是一个全民养虾的时代，以前花大力气编写的规则跟系统，不用Agent打平一遍，那怎么着都得out了。所以本文也基于这么个场景，在已有变更规则校验的标准业务流程基础上，怎么研发一个规则校验Agent，去讨论一些思路。&lt;/p&gt;
-    
-    </summary>
-    
-      <category term="测试人生" scheme="https://utmhikari.top/categories/%E6%B5%8B%E8%AF%95%E4%BA%BA%E7%94%9F/"/>
-    
-    
-      <category term="Agent" scheme="https://utmhikari.top/tags/Agent/"/>
-    
-      <category term="变更风险" scheme="https://utmhikari.top/tags/%E5%8F%98%E6%9B%B4%E9%A3%8E%E9%99%A9/"/>
-    
-      <category term="LLM" scheme="https://utmhikari.top/tags/LLM/"/>
-    
-      <category term="数据变更" scheme="https://utmhikari.top/tags/%E6%95%B0%E6%8D%AE%E5%8F%98%E6%9B%B4/"/>
-    
-      <category term="配置变更" scheme="https://utmhikari.top/tags/%E9%85%8D%E7%BD%AE%E5%8F%98%E6%9B%B4/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>【架构艺术】治理后端稳定性的一些实战经验</title>
-    <link href="https://utmhikari.top/2026/02/15/archiart/stability_experience/"/>
-    <id>https://utmhikari.top/2026/02/15/archiart/stability_experience/</id>
-    <published>2026-02-15T07:53:14.000Z</published>
-    <updated>2026-02-15T07:53:44.881Z</updated>
-    
-    <content type="html"><![CDATA[<p>稳定性保障是后端架构演进这件事情上不可缺少的部分。对于不同业务来说，稳定性可能有不同的口径，治理策略或目标也因业务规模大小或服务场景而各有差异，但共性仍然是存在的，讨论起来也逃不过SLA、可用性或者Latency之类的名词。在先前笔者关于<a href="https://utmhikari.top/2024/11/03/archiart/stability_basics/">稳定性基础保障</a>以及<a href="https://utmhikari.top/2025/07/06/geekdaily/oom_issue_solution/">OOM问题排查</a>相关的文章中，已经提到了许多重点稳定性问题的解决措施。所以今天这篇文章，就换一个视角，以一个宏观问题解决者的角度，来聊聊治理后端稳定性的一些实战经验。</p><a id="more"></a><p>从解决稳定性bug，上升到治理稳定性问题，第一件事情就是要明确衡量稳定性的指标。制定一个明确的技术目标，再往下做拆解，不论是对于治理问题本身，还是最终包装工作结果，都会让你思路更加清晰。比如最基本的，对外有SLA承诺，对内的话可能就需要制定更高的SLO目标，衡量方式可能是以上游请求成功率（如HTTP 2xx）为主，反映服务接口能力是否持续可靠地支撑业务。如果再往下拆的话，对于业务核心接口，可能导致客诉的，也可以制定激进的SLO，更加高优去做跟进。</p><p>对于任务类业务场景，可以通过执行成功率来衡量，失败场景包括执行error或卡单timeout，需要及时识别和处理。对于消费类场景，可以关注handler消费延迟或错误率等指标。对于中间件或者容器，可以关注CPU/内存指标，比如突增的内存可能导致OOM，影响整个节点运行，导致其它请求失败，进而导致SLI劣化。当然从实战角度来看，可以根据目前业务稳定性痛点来决定哪个指标是需要优先关注的，其它常规指标可以作为持续观测项来长期跟进。</p><p>拆解完指标以后，第二步需要做的是怎么保证异常指标可监控可观测，而并非直接上手去尝试做技术解决。做这件事情的目的是为了给后续更方便的排障止损打下基础，最简单的方式是埋点上报异常指标到时序数据库，然后再经由grafana做时序图表展示，之后再配置一些巡检策略来实时探测异常。如果是偏业务场景，比如任务卡单或对账异常这些需要及时排查问题的场景，也需要通过自定义群通知等方式透露出更多细节，这样实际排障过程就不需要再从图表上面下钻这么麻烦了。对于panic/OOM之类问题，也可以结合pprof工具或者自建LogTrace来做简单的定位，方便快速热修。对于强关联的上下游服务，也需要梳理上下游综合的指标大盘，方便联动排障。</p><p>需要注意的是，实际做治理过程中，人的精力是有限的，不是说弄了一个非常丰富的指标矩阵就完事，怎么跟进，不管是纯肉眼还是开发巡检或SREAgent，都是要耗费人力成本的。所以一定需要弄清楚，一是弄指标大盘，哪些指标可以比较方便借助外部工具实现，哪些得另外开发，二是需要分清主次，当下比较影响业务效果的，需要优先实时关注，已经治理或者相对稳定的，可以长期跟进，这样就可以更加聚焦精力，保障治理稳定性这个事情的ROI。</p><p>第三步才是见招拆招，解决具体的技术性问题，举一些例子：</p><ul><li>接口可用性降低：有多种可能性：<ul><li>一是超时的情况可以尽量减少串行或sync的逻辑，尽可能异步化处理，减少阻塞时间；</li><li>二是涉及到查询的场景，可以考虑优化查询条件或者减少不必要的查询操作；</li><li>三是如果流量非常大，可以通过singleflight/本地缓存/远端缓存等方式去把共性逻辑做收敛。</li></ul></li><li>panic异常：StackTrace+日志上报+日志告警，可以快速发现问题来源。当然日常开发对于commit或者全rep代码安全的治理也不可少，这里不过多赘述。</li><li>CPU/Memory使用率过高：从治理角度最好是定位到具体的业务场景，以笔者治理变更风险防控平台自身稳定性的经验为例：<ul><li>一是三方检测能力返回的数据量过大，导致单节点Memory使用率过高，这种需要和三方平台沟通新的一套接口约定，减少不必要的返回数据；</li><li>二是变更事件有突增，预处理变更事件逻辑CPU使用率过高，这种情况需要限制MQ消费速率，或者限制预处理事件的批次大小，对于相关查询逻辑需要确认索引或者调用超时正常设置，如果有条件也可以考虑做服务分离以减少单个节点大小的压力。</li></ul></li><li>下游SLI降低：这个单独拎出来，本质是为了防卫多个上游依赖同一个下游（比如DB），因为某个上游出问题，下游SLO无法保障，导致其它上游出现影响，这么个场景。做防范的话需要下游对各上游做限流，监控方面需要上下游增加对突增流量的告警，止损方面也需要考虑对于对异常流量做熔断或者降级的措施。</li><li>自调度任务卡单：这类场景不会和上下游直接交互，而是依赖于内部的任务调度系统，卡单会导致任务不推进，影响业务效果。要解决的话，监控方面需要有配套的定时任务去捞取一段时间内卡单的任务，比如UpdatedAt比较久远但任务一直没有结束的，就可能是badcase，之后才是具体的bug排查，当然也可以增设补偿机制，比如通过重投递消息或者重触发任务状态更新逻辑这种形式，去让任务继续推进。</li></ul><p>解决了各类技术性问题之后，理论上指标是向好的。在这个基础上，最后才是思考怎么样再进一步提升整个系统的稳定性，保障对外的SLA。要做到这一点，首先不能拘泥在技术问题本身，应该先要判断如果要做进一步稳定性保障，需要额外投入多少人力和精力，如果人力不充足的话，哪些事情需要舍弃，人员应该如何重新分配。在重新确定了整体的技术目标和业务目标之后，才是去思考具体拆出来有哪些措施，比如说：</p><ul><li>在重构方面，面向SLO提升去做的更加激进，从而能够应对更多不可抗力；</li><li>在研发层面，实施更严格的CR流程，建立更完善的自动化测试、灰度发布以及回滚机制；</li><li>在方案层面，怎么把先前零散的治理措施做的结构化，怎么宣贯让各方成员对稳定性治理措施有共识。</li></ul><p>确定了具体动作之后，就可以放手干了。</p>]]></content>
-    
-    <summary type="html">
-    
-      &lt;p&gt;稳定性保障是后端架构演进这件事情上不可缺少的部分。对于不同业务来说，稳定性可能有不同的口径，治理策略或目标也因业务规模大小或服务场景而各有差异，但共性仍然是存在的，讨论起来也逃不过SLA、可用性或者Latency之类的名词。在先前笔者关于&lt;a href=&quot;https://utmhikari.top/2024/11/03/archiart/stability_basics/&quot;&gt;稳定性基础保障&lt;/a&gt;以及&lt;a href=&quot;https://utmhikari.top/2025/07/06/geekdaily/oom_issue_solution/&quot;&gt;OOM问题排查&lt;/a&gt;相关的文章中，已经提到了许多重点稳定性问题的解决措施。所以今天这篇文章，就换一个视角，以一个宏观问题解决者的角度，来聊聊治理后端稳定性的一些实战经验。&lt;/p&gt;
-    
-    </summary>
-    
-      <category term="架构艺术" scheme="https://utmhikari.top/categories/%E6%9E%B6%E6%9E%84%E8%89%BA%E6%9C%AF/"/>
-    
-    
-      <category term="稳定性" scheme="https://utmhikari.top/tags/%E7%A8%B3%E5%AE%9A%E6%80%A7/"/>
-    
-      <category term="后端开发" scheme="https://utmhikari.top/tags/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/"/>
-    
-      <category term="架构" scheme="https://utmhikari.top/tags/%E6%9E%B6%E6%9E%84/"/>
-    
-      <category term="异步" scheme="https://utmhikari.top/tags/%E5%BC%82%E6%AD%A5/"/>
-    
-      <category term="问题排查" scheme="https://utmhikari.top/tags/%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5/"/>
     
   </entry>
   
